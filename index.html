@@ -216,8 +216,8 @@ function musicStart(){
   music.play().catch(()=>{});
 }
 function musicStop(){cancelFade();if(music){music.pause();music.volume=MUSIC_VOL;}}
-// After the workout: keep playing for a while, then fade out slowly and rewind
-function musicFadeOut(hold=8000,dur=6000){
+// After the workout: start fading out right away, slowly, then stop and rewind
+function musicFadeOut(hold=0,dur=14000){
   if(!music||music.paused)return;
   cancelFade();
   fadeTimer=setTimeout(()=>{
